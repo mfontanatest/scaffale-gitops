@@ -1,0 +1,91 @@
+# api nello staging: il Service e il Deployment.
+# Sostituisci UTENTE con il tuo nome utente, in minuscolo, e DIGEST_DI_API con il digest
+# dell'immagine. Su GitLab l'immagine è registry.gitlab.com/UTENTE/scaffale-cd/api@sha256:...
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  labels:
+    app.kubernetes.io/name: api
+    app.kubernetes.io/part-of: scaffale
+    app.kubernetes.io/instance: staging
+spec:
+  selector:
+    app.kubernetes.io/name: api
+    app.kubernetes.io/instance: staging
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  labels:
+    app.kubernetes.io/name: api
+    app.kubernetes.io/part-of: scaffale
+    app.kubernetes.io/instance: staging
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: api
+      app.kubernetes.io/instance: staging
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: api
+        app.kubernetes.io/part-of: scaffale
+        app.kubernetes.io/instance: staging
+    spec:
+      imagePullSecrets:
+        - name: registro
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: api
+          image: ghcr.io/UTENTE/scaffale-cd/api@sha256:DIGEST_DI_API
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: TZ
+              value: Europe/Rome
+            - name: API_URL
+              value: http://api:8080
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://scaffale-db-rw:5432/scaffale
+            - name: SPRING_DATASOURCE_USERNAME
+              value: scaffale
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: scaffale-db-credenziali, key: password}
+            - name: SCAFFALE_LOANS_MAXACTIVE
+              value: "5"
+            - name: SCAFFALE_RESERVATIONS_HOLDDAYS
+              value: "3"
+          readinessProbe:
+            httpGet: {path: /actuator/health/readiness, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /actuator/health/liveness, port: http}
+            periodSeconds: 10
+            failureThreshold: 3
+          startupProbe:
+            httpGet: {path: /actuator/health/readiness, port: http}
+            periodSeconds: 5
+            failureThreshold: 30
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          resources:
+            limits:
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 384Mi
+
+

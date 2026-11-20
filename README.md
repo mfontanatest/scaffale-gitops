@@ -1,7 +1,20 @@
 # scaffale-gitops
 
-Lo stato voluto degli ambienti di Scaffale: lo staging e la produzione. Ogni cambiamento a un ambiente
-è un commit in questo repository.
+Lo stato voluto degli ambienti di Scaffale. Per ora contiene i manifest dello staging, scritti a mano
+nel modulo «Kubernetes quanto basta». Il modulo «Helm» li sostituisce con un chart.
 
-Il repository è vuoto. Il gruppo di Scaffale lo crea il 12 novembre 2026, per portare Scaffale su
-Kubernetes senza rilasci a mano.
+## Che cosa c'è
+
+| File | Che cosa contiene |
+|---|---|
+| `manifest/database.yaml` | il database: un `Cluster` di CloudNativePG e il Secret con la password |
+| `manifest/api.yaml`, `manifest/catalogo.yaml`, `manifest/avvisi.yaml` | il Deployment e il Service di ogni componente |
+
+## Prima di usarli
+
+Sostituisci `UTENTE` e i digest nelle immagini. Il Secret `registro`, con le credenziali per scaricare
+le immagini, non è in questo repository. Crealo a mano con `kubectl create secret docker-registry`.
+
+```sh
+kubectl apply -n scaffale-staging -f manifest/
+```

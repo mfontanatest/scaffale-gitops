@@ -1,0 +1,27 @@
+# Il database dello staging: un Cluster di CloudNativePG con 1 istanza.
+# La password è in chiaro: il modulo «Segreti» la porta in un file cifrato.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: scaffale-db-credenziali
+type: kubernetes.io/basic-auth
+stringData:
+  username: scaffale
+  password: "scaffale-staging-2026"
+
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: scaffale-db
+spec:
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.11-system-trixie
+  storage:
+    size: 1Gi
+  bootstrap:
+    initdb:
+      database: scaffale
+      owner: scaffale
+      secret:
+        name: scaffale-db-credenziali
