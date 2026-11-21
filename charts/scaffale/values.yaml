@@ -1,0 +1,54 @@
+# I valori comuni a tutti gli ambienti. Ogni ambiente cambia solo quello che serve, in envs/<ambiente>.
+
+# Il registro delle immagini: sostituisci UTENTE con il tuo nome utente, in minuscolo.
+#   GitHub: ghcr.io/UTENTE/scaffale-cd
+#   GitLab: registry.gitlab.com/UTENTE/scaffale-cd
+registro: ghcr.io/UTENTE/scaffale-cd
+# Il Secret con le credenziali del registro: lo crei a mano in ogni namespace, con
+#   kubectl create secret docker-registry registro ...
+imagePullSecret: registro
+
+# L'utente di ogni componente è un numero, perché runAsNonRoot lo possa verificare.
+sicurezza:
+  runAsNonRoot: true
+
+api:
+  digest: ""          # sha256:..., in envs/<ambiente>/values.yaml
+  repliche: 1
+  porta: 8080
+  database:
+    host: scaffale-db-rw
+    nome: scaffale
+    utente: scaffale
+    # Il Secret con la password: lo crea il chart database.
+    secret: scaffale-db-credenziali
+  regole:
+    prestitiMassimi: "5"
+    giorniPrenotazione: "3"
+  probe:
+    path: /actuator/health/readiness
+    # La liveness probe: Spring Boot ha un percorso suo.
+    liveness: /actuator/health/liveness
+  risorse:
+    requests: {cpu: 100m, memory: 384Mi}
+    limits: {memory: 512Mi}
+
+catalogo:
+  digest: ""
+  repliche: 1
+  porta: 8080
+  probe:
+    path: /
+  risorse:
+    requests: {cpu: 20m, memory: 32Mi}
+    limits: {memory: 64Mi}
+
+avvisi:
+  digest: ""
+  repliche: 1
+  porta: 8080
+  probe:
+    path: /health
+  risorse:
+    requests: {cpu: 20m, memory: 16Mi}
+    limits: {memory: 64Mi}

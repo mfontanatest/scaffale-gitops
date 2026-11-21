@@ -1,0 +1,8 @@
+nome: scaffale-db
+istanze: 1
+immagine: ghcr.io/cloudnative-pg/postgresql:17.11-system-trixie
+spazio: 1Gi
+database: scaffale
+utente: scaffale
+segreti:
+  passwordDatabase: ""

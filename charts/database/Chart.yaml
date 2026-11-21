@@ -1,0 +1,5 @@
+apiVersion: v2
+name: database
+description: Il PostgreSQL di Scaffale, gestito da CloudNativePG.
+type: application
+version: 0.1.0

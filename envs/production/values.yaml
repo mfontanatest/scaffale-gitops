@@ -1,0 +1,11 @@
+# I valori della produzione. I digest li scrive la pull request (su GitLab la merge request) della produzione.
+api:
+  digest: ""
+catalogo:
+  digest: ""
+avvisi:
+  digest: ""
+
+# La password del database, in chiaro: il modulo «Segreti» la porta in un file cifrato.
+segreti:
+  passwordDatabase: scaffale-production-2026

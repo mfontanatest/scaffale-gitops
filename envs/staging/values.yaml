@@ -1,0 +1,11 @@
+# I valori dello staging. I digest li scrive la pipeline, dopo ogni pubblicazione.
+api:
+  digest: ""
+catalogo:
+  digest: ""
+avvisi:
+  digest: ""
+
+# La password del database, in chiaro: il modulo «Segreti» la porta in un file cifrato.
+segreti:
+  passwordDatabase: scaffale-staging-2026

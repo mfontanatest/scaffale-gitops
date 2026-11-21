@@ -1,0 +1,5 @@
+apiVersion: v2
+name: scaffale
+description: Scaffale, il servizio dei prestiti della Biblioteca civica di Valle Verde - api, catalogo e avvisi.
+type: application
+version: 0.1.0

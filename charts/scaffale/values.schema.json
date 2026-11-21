@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["registro", "imagePullSecret", "api", "catalogo", "avvisi"],
+  "properties": {
+    "registro": {"type": "string", "pattern": "^[a-z0-9.:-]+(/[a-z0-9._-]+)+$"},
+    "imagePullSecret": {"type": "string", "minLength": 1},
+    "api": {"$ref": "#/$defs/componente"},
+    "catalogo": {"$ref": "#/$defs/componente"},
+    "avvisi": {"$ref": "#/$defs/componente"}
+  },
+  "$defs": {
+    "componente": {
+      "type": "object",
+      "required": ["digest", "repliche", "porta", "probe", "risorse"],
+      "properties": {
+        "digest": {"type": "string", "pattern": "^(sha256:[a-f0-9]{64})?$"},
+        "repliche": {"type": "integer", "minimum": 1},
+        "porta": {"type": "integer"},
+        "probe": {"type": "object", "required": ["path"]},
+        "risorse": {"type": "object", "required": ["requests", "limits"]}
+      }
+    }
+  }
+}

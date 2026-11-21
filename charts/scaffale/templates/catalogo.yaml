@@ -1,0 +1,65 @@
+{{- $ctx := dict "Values" .Values "Release" .Release "componente" "catalogo" }}
+{{- $c := .Values.catalogo }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogo
+  labels:
+    {{- include "scaffale.etichette" $ctx | nindent 4 }}
+spec:
+  replicas: {{ $c.repliche }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: catalogo
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        {{- include "scaffale.etichette" $ctx | nindent 8 }}
+    spec:
+      imagePullSecrets:
+        - name: {{ .Values.imagePullSecret }}
+      securityContext:
+        runAsNonRoot: {{ .Values.sicurezza.runAsNonRoot }}
+      containers:
+        - name: catalogo
+          image: {{ include "scaffale.immagine" $ctx }}
+          ports:
+            - name: http
+              containerPort: {{ $c.porta }}
+          env:
+            - name: TZ
+              value: Europe/Rome
+            - name: API_URL
+              value: http://api:8080
+          readinessProbe:
+            httpGet: {path: {{ $c.probe.path }}, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: {{ $c.probe.path }}, port: http}
+            periodSeconds: 10
+            failureThreshold: 3
+          startupProbe:
+            httpGet: {path: {{ $c.probe.path }}, port: http}
+            periodSeconds: 5
+            failureThreshold: 30
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          resources:
+            {{- toYaml $c.risorse | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalogo
+  labels:
+    {{- include "scaffale.etichette" $ctx | nindent 4 }}
+spec:
+  selector:
+    app.kubernetes.io/name: catalogo
+    app.kubernetes.io/instance: {{ .Release.Name }}
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
