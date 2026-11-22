@@ -1,0 +1,22 @@
+# L'operatore CloudNativePG: lo stesso manifest della release installato a mano nel modulo
+# «Kubernetes quanto basta». Argo CD prende in carico gli oggetti che ci sono già.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cloudnative-pg
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/cloudnative-pg/cloudnative-pg.git
+    targetRevision: v1.30.2
+    path: releases
+    directory:
+      include: cnpg-1.30.2.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cnpg-system
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    # Le CRD di CloudNativePG sono troppo grandi per l'annotazione di kubectl apply.
+    syncOptions: [ServerSideApply=true]

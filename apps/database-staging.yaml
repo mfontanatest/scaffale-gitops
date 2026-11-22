@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: database-staging
+  namespace: argocd
+spec:
+  project: default
+  source:
+    # Sostituisci UTENTE. GitLab: https://gitlab.com/UTENTE/scaffale-gitops.git
+    repoURL: https://github.com/UTENTE/scaffale-gitops.git
+    targetRevision: main
+    path: charts/database
+    helm:
+      valueFiles:
+        - ../../envs/staging/values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: scaffale-staging
+  syncPolicy:
+    automated: {prune: false, selfHeal: true}
+    syncOptions: [CreateNamespace=true]
