@@ -4,9 +4,15 @@
 #   GitHub: ghcr.io/UTENTE/scaffale-cd
 #   GitLab: registry.gitlab.com/UTENTE/scaffale-cd
 registro: ghcr.io/UTENTE/scaffale-cd
-# Il Secret con le credenziali del registro: lo crei a mano in ogni namespace, con
-#   kubectl create secret docker-registry registro ...
+# Il Secret con le credenziali del registro: lo crea il template registro.yaml.
 imagePullSecret: registro
+
+# I segreti: arrivano da envs/<ambiente>/values-secrets.yaml, cifrato con SOPS.
+segreti:
+  registro:
+    server: ghcr.io          # GitLab: registry.gitlab.com
+    utente: ""
+    token: ""
 
 # L'utente di ogni componente è un numero, perché runAsNonRoot lo possa verificare.
 sicurezza:

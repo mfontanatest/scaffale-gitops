@@ -13,6 +13,7 @@ spec:
     helm:
       valueFiles:
         - ../../envs/staging/values.yaml
+        - secrets://../../envs/staging/values-secrets.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: scaffale-staging

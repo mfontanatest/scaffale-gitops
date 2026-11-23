@@ -1,0 +1,8 @@
+# Una chiave age per ambiente: chi ha la chiave dello staging non legge i segreti della produzione.
+# Sostituisci le 2 chiavi pubbliche con le tue. Le chiavi private stanno fuori dal repository, in
+# ~/.config/sops/age/keys.txt, dove sops le cerca.
+creation_rules:
+  - path_regex: envs/staging/values-secrets\.yaml$
+    age: CHIAVE_PUBBLICA_STAGING
+  - path_regex: envs/production/values-secrets\.yaml$
+    age: CHIAVE_PUBBLICA_PRODUCTION

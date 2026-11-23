@@ -5,7 +5,3 @@ catalogo:
   digest: ""
 avvisi:
   digest: ""
-
-# La password del database, in chiaro: il modulo «Segreti» la porta in un file cifrato.
-segreti:
-  passwordDatabase: scaffale-production-2026
