@@ -1,0 +1,8 @@
+{{- $r := .Values.segreti.registro }}
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ .Values.imagePullSecret }}
+type: kubernetes.io/dockerconfigjson
+data:
+  .dockerconfigjson: {{ dict "auths" (dict $r.server (dict "auth" (printf "%s:%s" (required "segreti.registro.utente manca" $r.utente) (required "segreti.registro.token manca" $r.token) | b64enc))) | toJson | b64enc }}

@@ -1,0 +1,7 @@
+# Argo CD accetta i file di valori con lo schema secrets:// di helm-secrets.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+data:
+  helm.valuesFileSchemes: secrets, https

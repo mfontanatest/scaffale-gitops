@@ -5,7 +5,3 @@ catalogo:
   digest: sha256:c3a6d95eaf096f1b12d87e9e2421d8301f561f4f3f5f6e1cc795d16cd909d9b1
 avvisi:
   digest: sha256:827178a3444b649315bdb50d81def5e9a83de3e0236f0d172f1ce6bf2b848633
-
-# La password del database, in chiaro: il modulo «Segreti» la porta in un file cifrato.
-segreti:
-  passwordDatabase: scaffale-staging-2026

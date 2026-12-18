@@ -1,7 +1,10 @@
-# Argo CD a una versione fissa.
+# Argo CD a una versione fissa, con helm-secrets per i file di valori cifrati con SOPS.
 #   kubectl apply -k argocd --server-side --force-conflicts
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: argocd
 resources:
   - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.1/manifests/install.yaml
+patches:
+  - path: repo-server-helm-secrets.yaml
+  - path: argocd-cm.yaml

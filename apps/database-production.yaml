@@ -12,7 +12,7 @@ spec:
     path: charts/database
     helm:
       valueFiles:
-        - ../../envs/production/values.yaml
+        - secrets://../../envs/production/values-secrets.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: scaffale-production

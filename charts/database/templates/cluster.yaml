@@ -5,7 +5,7 @@ metadata:
 type: kubernetes.io/basic-auth
 stringData:
   username: {{ .Values.utente }}
-  password: {{ required "segreti.passwordDatabase manca: va in envs/<ambiente>/values.yaml" .Values.segreti.passwordDatabase | quote }}
+  password: {{ required "segreti.passwordDatabase manca: va in values-secrets.yaml" .Values.segreti.passwordDatabase | quote }}
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
