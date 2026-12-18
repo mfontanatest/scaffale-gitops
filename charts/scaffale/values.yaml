@@ -1,9 +1,9 @@
 # I valori comuni a tutti gli ambienti. Ogni ambiente cambia solo quello che serve, in envs/<ambiente>.
 
 # Il registro delle immagini: sostituisci UTENTE con il tuo nome utente, in minuscolo.
-#   GitHub: ghcr.io/UTENTE/scaffale-cd
+#   GitHub: ghcr.io/mfontanatest/scaffale-cd
 #   GitLab: registry.gitlab.com/UTENTE/scaffale-cd
-registro: ghcr.io/UTENTE/scaffale-cd
+registro: ghcr.io/mfontanatest/scaffale-cd
 # Il Secret con le credenziali del registro: lo crei a mano in ogni namespace, con
 #   kubectl create secret docker-registry registro ...
 imagePullSecret: registro

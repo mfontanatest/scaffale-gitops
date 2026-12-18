@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     # Sostituisci UTENTE. GitLab: https://gitlab.com/UTENTE/scaffale-gitops.git
-    repoURL: https://github.com/UTENTE/scaffale-gitops.git
+    repoURL: https://github.com/mfontanatest/scaffale-gitops.git
     targetRevision: main
     path: charts/database
     helm:
