@@ -1,7 +1,7 @@
 # I valori dello staging. I digest li scrive la pipeline, dopo ogni pubblicazione.
 api:
-  digest: sha256:d86495829a6f498fec71a201f8cd1235b41d3300214dbf9b9cf59e532e1be861
+  digest: sha256:c9abaec677f83c611806b02bb06dd1e15c50d9738277edecc7e3d13ee8f142a5
 catalogo:
-  digest: sha256:c3a6d95eaf096f1b12d87e9e2421d8301f561f4f3f5f6e1cc795d16cd909d9b1
+  digest: sha256:962f2a0f71ff5b2a6966b961641d4cb1c5f7a942afa732640d2bdfa26021fb31
 avvisi:
-  digest: sha256:827178a3444b649315bdb50d81def5e9a83de3e0236f0d172f1ce6bf2b848633
+  digest: sha256:5dd5f428da67bd1a610288637533bc822c60503ecb9dc5fc4d26035e88137cd5
