@@ -1,6 +1,6 @@
 # I valori della produzione. I digest li scrive la pull request (su GitLab la merge request) della produzione.
 api:
-  digest: sha256:c9abaec677f83c611806b02bb06dd1e15c50d9738277edecc7e3d13ee8f142a5
+  digest: sha256:51fdd6a77d930aac931e9a2e9bee80fce88253cb7f6e7b0f8ee6fbf3df12ade6
 catalogo:
   digest: sha256:cb2f7851c27d01d34c2fe78c2d73b3330ad22d073d65e259e1b2a0a2f351d83a
 avvisi:
